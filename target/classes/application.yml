@@ -1,0 +1,32 @@
+job:
+  input:
+    file: classpath:input/ACCT-IN.DAT
+  output:
+    file: file:output/ACCT-OUT.DAT
+  dead-letter:
+    file: output/dead-letter.dat
+
+batch:
+  account:
+    processing:
+      interest-rate: 0.0325
+      min-balance: 100.00
+      chunk-size: 500
+
+spring:
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:batchdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics
